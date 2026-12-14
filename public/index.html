@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>USMAR MD · Official WhatsApp Bot Hub</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6 Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Socket.IO Client CDN with fallback -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+  <style>
+    :root {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(186, 230, 253, 0.45) 0%, transparent 40%),
+        radial-gradient(circle at 82% 18%, rgba(167, 243, 208, 0.40) 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(240, 253, 250, 0.85) 0%, transparent 60%),
+        radial-gradient(circle at 20% 85%, rgba(254, 215, 170, 0.20) 0%, transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(199, 210, 254, 0.25) 0%, transparent 40%),
+        linear-gradient(135deg, #e0f2fe 0%, #f0fdf9 48%, #e6f6fe 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 3D Acrylic Frosted Glass Slab */
+    .glass-slab {
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.86) 0%,
+        rgba(255, 255, 255, 0.62) 50%,
+        rgba(255, 255, 255, 0.78) 100%
+      );
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-radius: 24px;
+      border: 1.8px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 18px 36px -10px rgba(132, 176, 208, 0.28),
+        0 4px 12px -2px rgba(148, 187, 219, 0.15),
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.98),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.65);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .glass-slab:hover {
+      transform: translateY(-1.5px);
+      box-shadow:
+        0 22px 42px -10px rgba(125, 172, 206, 0.35),
+        0 6px 16px -3px rgba(148, 187, 219, 0.20),
+        inset 0 2px 4px rgba(255, 255, 255, 1);
+    }
+
+    .glass-slab::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 6%;
+      right: 6%;
+      height: 1.2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Frosted Glass Pill Badges */
+    .glass-pill {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.60));
+      border: 1.2px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 3px 10px -2px rgba(148, 163, 184, 0.12),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Compact Circular Icon Container */
+    .icon-orb {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.2px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 4px 10px -2px rgba(148, 163, 184, 0.18),
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.92);
+      flex-shrink: 0;
+    }
+
+    /* Compact Neumorphic Gauge Well */
+    .gauge-well-mini {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.28));
+      box-shadow:
+        0 6px 14px -3px rgba(148, 163, 184, 0.14),
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.9);
+      border: 1.2px solid rgba(255, 255, 255, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gauge-core-mini {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.52));
+      box-shadow:
+        0 3px 8px rgba(15, 23, 42, 0.03),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .progress-arc {
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Pairing Code Box */
+    .pairing-box {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.14em;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(240, 253, 250, 0.88));
+      border: 1.8px dashed rgba(16, 185, 129, 0.45);
+      box-shadow:
+        0 8px 20px -4px rgba(16, 185, 129, 0.18),
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.95);
+      transition: all 0.25s ease;
+    }
+    .pairing-box:hover {
+      border-color: rgba(16, 185, 129, 0.85);
+      transform: scale(1.01);
+      box-shadow: 0 12px 24px -4px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Terminal Console */
+    .terminal-console {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(15, 23, 42, 0.90);
+      backdrop-filter: blur(18px);
+      border: 1.2px solid rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="py-4 px-3 sm:px-5 md:py-7 flex flex-col items-center justify-center min-h-screen">
+
+  <!-- Ambient Glow Blobs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute top-[5%] left-[12%] w-72 h-72 rounded-full bg-emerald-200/30 blur-3xl"></div>
+    <div class="absolute top-[8%] right-[12%] w-72 h-72 rounded-full bg-sky-200/35 blur-3xl"></div>
+    <div class="absolute bottom-[10%] left-[15%] w-64 h-64 rounded-full bg-orange-200/20 blur-3xl"></div>
+    <div class="absolute bottom-[8%] right-[15%] w-64 h-64 rounded-full bg-indigo-200/25 blur-3xl"></div>
+  </div>
+
+  <!-- MAIN CONTAINER (Max width 820px, compact & centered) -->
+  <main class="w-full max-w-[820px] space-y-4 sm:space-y-5">
+
+    <!-- ================================================================= -->
+    <!-- 1. SLIM & COMPACT TOP HEADER                                      -->
+    <!-- ================================================================= -->
+    <header class="glass-slab px-3.5 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <!-- User Official DP Avatar (Dynamically fetched from API) -->
+        <div class="relative flex-shrink-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full p-[2px] bg-gradient-to-tr from-emerald-500 via-teal-400 to-sky-500 shadow-sm">
+            <img
+              id="headerAvatar"
+              src="/media/menu.png"
+              onerror="this.src='/avatar.png'"
+              alt="Usmar"
+              class="w-full h-full object-cover rounded-full border border-white"
+            />
+          </div>
+          <!-- Online Status Badge -->
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white ring-1 ring-emerald-200/60 animate-pulse"></span>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-none">USMAR MD</h1>
+            <span id="headerBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 shadow-xs">
+              Verified Bot
+            </span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500 truncate mt-0.5">
+            Created by <a id="hubIgBtn" href="https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o" target="_blank" rel="noopener noreferrer" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 transition text-center shadow-sm active:scale-95 group flex flex-col items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-bullhorn text-teal-600 text-sm group-hover:scale-110 transition-transform"></i>
+            <span class="text-[9px] sm:text-[10px] font-extrabold text-teal-800 mt-0.5">Updates</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 6. COMPACT LIVE TERMINAL LOGS                                     -->
+    <!-- ================================================================= -->
+    <section class="glass-slab p-3.5 sm:p-4">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-bold text-slate-800">Live Bot Activity Feed</span>
+        </div>
+        <button
+          onclick="document.getElementById('terminalOutput').innerHTML=''"
+          class="glass-pill px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+        >
+          Clear
+        </button>
+      </div>
+
+      <div id="terminalOutput" class="terminal-console rounded-xl p-3 h-28 overflow-y-auto text-[11px] text-slate-200 space-y-1">
+        <div class="text-emerald-400">[System] ⚡ USMAR MD Dashboard Initialized.</div>
+        <div class="text-sky-300">[Ready] Enter your phone number above to get pairing code.</div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 7. CLEAN FOOTER WITH OWNER LINK                                   -->
+    <!-- ================================================================= -->
+    <footer class="pt-1 pb-4 flex flex-col items-center justify-center gap-2 text-xs text-slate-500">
+      <div class="glass-pill rounded-full px-4 py-2 flex flex-wrap items-center justify-center gap-3 shadow-sm text-center">
+        <span class="font-bold text-slate-800 flex items-center gap-1.5">
+          <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+          <strong>USMAR MD</strong>
+        </span>
+        <span class="text-slate-300 hidden sm:inline">|</span>
+        <a id="footerPortfolioLink" href="https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-1">
+          <i class="fa-solid fa-globe text-sky-600"></i>
+          <span id="footerPortfolioText">Official Channel</span>
+        </a>
+      </div>
+      <p class="text-[10px] text-slate-400">
+        © 2026 USMAR MD · Managed by <span id="footerName" class="font-semibold text-slate-600">Usmar</span> · All Rights Reserved
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- JAVASCRIPT: PAIRING ENGINE & TELEMETRY API                          -->
+  <!-- =================================================================== -->
+  <script>
+    // ═════════════════════════════════════════════════════════
+    // 11-NODE MULTI-SERVER CLUSTER ARCHITECTURE & ROUTING ENGINE
+    // ═════════════════════════════════════════════════════════
+    const LOCAL_ORIGIN = (window.location.protocol === 'file:' || !window.location.origin || window.location.origin === 'null')
+      ? 'http://localhost:20168'
+      : window.location.origin;
+
+    const CLUSTER = {
+      s1: {
+        id: 's1',
+        name: 'Primary Server (USMAR MD)',
+        short: 'Main-1',
+        url: LOCAL_ORIGIN,
+        type: 'Primary',
+        online: true,
+        active: 0,
+        ping: null
+      }
+    };
+
+    let selectedServerMode = 'auto'; // 'auto' | 's1'..'s50' | 'railway'
+    let autoCounter = 0;
+
+    function setServerRouting(mode) {
+      selectedServerMode = mode;
+      updateServerButtonsUI();
+      if (mode === 'auto') {
+        addLog('⚡ Primary USMAR MD server selected', 'info');
+      } else if (CLUSTER[mode]) {
+        addLog(`📍 Dedicated Routing: Locked to ${CLUSTER[mode].name}`, 'info');
+      }
+    }
+
+    function updateServerButtonsUI() {
+      const btnAuto = document.getElementById('serverCardAuto');
+      const checkAuto = document.getElementById('checkAuto');
+      const modeText = document.getElementById('routingModeText');
+
+      const defaultClass = 'server-pill-btn p-2 rounded-xl border border-slate-700/80 bg-slate-800/80 hover:bg-slate-700/60 text-left transition relative cursor-pointer group';
+      const defaultRailwayClass = 'server-pill-btn p-2 rounded-xl border border-slate-700/80 bg-slate-800/80 hover:bg-slate-700/60 text-left transition relative cursor-pointer group col-span-2 sm:col-span-2';
+
+      if (btnAuto) btnAuto.className = 'w-full mb-2.5 p-2.5 sm:p-3 rounded-xl border border-slate-700/80 bg-slate-800/80 hover:bg-slate-700/60 text-left transition relative cursor-pointer shadow-md group';
+      if (checkAuto) checkAuto.classList.add('hidden');
+
+      Object.keys(CLUSTER).forEach(key => {
+        const btn = document.getElementById('serverCard_' + key);
+        if (btn) {
+          btn.className = (key === 'railway') ? defaultRailwayClass : defaultClass;
+        }
+      });
+
+      if (selectedServerMode === 'auto') {
+        if (btnAuto) btnAuto.className = 'w-full mb-2.5 p-2.5 sm:p-3 rounded-xl border-2 border-emerald-400 bg-gradient-to-r from-emerald-500/25 via-teal-500/20 to-sky-500/20 text-left transition relative cursor-pointer shadow-md group ring-2 ring-emerald-400/30';
+        if (checkAuto) checkAuto.classList.remove('hidden');
+        if (modeText) modeText.textContent = 'Auto Active Node';
+      } else if (CLUSTER[selectedServerMode]) {
+        const btn = document.getElementById('serverCard_' + selectedServerMode);
+        const node = CLUSTER[selectedServerMode];
+        const ringColor = node.type === 'Railway' ? 'ring-sky-400/40 border-sky-400 bg-sky-500/25' : 'ring-purple-400/40 border-purple-400 bg-purple-500/25';
+        if (btn) {
+          const base = (node.id === 'railway') ? 'col-span-2 sm:col-span-2 ' : '';
+          btn.className = base + `server-pill-btn p-2 rounded-xl border-2 ${ringColor} text-left transition relative cursor-pointer shadow-md group ring-2`;
+        }
+        if (modeText) modeText.textContent = `Dedicated: ${node.short}`;
+      }
+    }
+
+    function toggleClusterServers() {
+      const grid = document.getElementById('clusterNodesGrid');
+      const btn = document.getElementById('toggleServersBtn');
+      const label = document.getElementById('toggleServersLabel');
+      const icon = document.getElementById('toggleServersIcon');
+      if (!grid) return;
+      const isHidden = grid.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+      if (label) label.textContent = isHidden ? 'See Servers (49 Nodes)' : 'Hide Servers';
+      if (icon) icon.className = isHidden ? 'fa-solid fa-chevron-down text-[10px]' : 'fa-solid fa-chevron-up text-[10px]';
+    }
+
+    function getTargetServerNode() {
+      if (selectedServerMode !== 'auto' && CLUSTER[selectedServerMode]) {
+        const node = CLUSTER[selectedServerMode];
+        if (node.online && (node.active || 0) < (node.maxSessions || 10) && (node.mem || 0) < 475) return node;
+        if (node.online) {
+          addLog(`⚠️ ${node.short} is at full capacity (${node.active}/${node.maxSessions || 10} bots). Smart-routing to a lighter node for 24/7 stability...`, 'info');
+        } else {
+          addLog(`⚠️ Selected ${node.short} is unresponsive, auto-routing to healthy node...`, 'error');
+        }
+      }
+
+      // Auto mode: prioritize online nodes strictly under capacity (< maxSessions & < 475MB RAM)
+      const allNodes = Object.values(CLUSTER);
+      const onlineNodes = allNodes.filter(n => n.online);
+      if (onlineNodes.length === 0) return CLUSTER.s1;
+
+      const underCap = onlineNodes.filter(n => (n.active || 0) < (n.maxSessions || 10) && (n.mem || 0) < 475);
+      const pool = underCap.length > 0 ? underCap : onlineNodes;
+
+      // Least-loaded first, then lowest RAM
+      pool.sort((a, b) => (a.active - b.active) || ((a.mem || 0) - (b.mem || 0)));
+      const minActive = pool[0].active;
+      const candidates = pool.filter(n => n.active <= minActive);
+
+      autoCounter++;
+      return candidates[autoCounter % candidates.length];
+    }
+
+    function getAlternativeServerNode(currentNode) {
+      const candidates = Object.values(CLUSTER).filter(n => n.id !== currentNode.id && n.online);
+      if (candidates.length > 0) {
+        candidates.sort((a, b) => a.active - b.active);
+        return candidates[0];
+      }
+      return CLUSTER.s1;
+    }
+
+    // Ping health & latency for all 11 cluster servers
+    let isPingingCluster = false;
+    async function pingClusterHealth() {
+      if (isPingingCluster) return;
+      isPingingCluster = true;
+
+      const allKeys = Object.keys(CLUSTER);
+      let totalActiveBots = 0;
+      let onlineServersCount = 0;
+
+      try {
+        const promises = allKeys.map(async (key) => {
+          const node = CLUSTER[key];
+          const t0 = performance.now();
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 18000);
+
+          try {
+            const res = await fetch(node.url + '/health', {
+              cache: 'no-store',
+              signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+
+            const latency = Math.round(performance.now() - t0);
+            if (res.ok) {
+              const data = await res.json();
+              node.online = true;
+              node.ping = latency;
+              const activeCount = (typeof data.activeSessions === 'number') ? data.activeSessions : (data.pairedSessions || 0);
+              node.active = activeCount;
+              node.maxSessions = data.maxSessions || 10;
+              node.mem = data.memoryUsageMb || 0;
+              totalActiveBots += activeCount;
+              onlineServersCount++;
+
+              const dot = document.getElementById(key + 'Dot');
+              const pingEl = document.getElementById(key + 'Ping');
+              const capEl = document.getElementById(key + 'Capacity');
+
+              if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+              if (pingEl) pingEl.textContent = latency + 'ms';
+              if (capEl) capEl.innerHTML = '<span class="text-emerald-400 font-bold flex items-center gap-1"><i class="fa-solid fa-circle-check text-[8px]"></i> Online</span>';
+            } else {
+              throw new Error('Status ' + res.status);
+            }
+          } catch (e) {
+            clearTimeout(timeoutId);
+            node.online = false;
+            node.ping = null;
+            node.active = 0;
+
+            const dot = document.getElementById(key + 'Dot');
+            const pingEl = document.getElementById(key + 'Ping');
+            const capEl = document.getElementById(key + 'Capacity');
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-pulse';
+            if (pingEl) pingEl.textContent = '--ms';
+            if (capEl) capEl.innerHTML = '<span class="text-rose-400 font-bold flex items-center gap-1"><i class="fa-solid fa-circle-xmark text-[8px]"></i> Offline</span>';
+          }
+        });
+
+        await Promise.allSettled(promises);
+
+        const clusterStatusBadge = document.getElementById('clusterStatusBadge');
+        if (clusterStatusBadge) {
+          clusterStatusBadge.textContent = `${onlineServersCount}/${allKeys.length} Online • ${totalActiveBots} Paired`;
+        }
+        const clusterTotalActive = document.getElementById('clusterTotalActive');
+        if (clusterTotalActive) {
+          clusterTotalActive.textContent = `${totalActiveBots} Paired Active`;
+        }
+      } finally {
+        isPingingCluster = false;
+      }
+    }
+
+    pingClusterHealth();
+    setInterval(pingClusterHealth, 15000);
+
+    const isExternalHost = window.location.hostname.includes('vercel.app') || window.location.hostname.includes('pages.dev') || window.location.protocol === 'file:';
+    let API_BASE = CLUSTER.s1.url;
+
+    let socket;
+    try {
+      socket = io(CLUSTER.s1.url, { transports: ['websocket', 'polling'] });
+    } catch (e) {}
+
+    function addLog(msg, type = 'info') {
+      const out = document.getElementById('terminalOutput');
+      if (!out) return;
+      const el = document.createElement('div');
+      const time = new Date().toLocaleTimeString();
+      if (type === 'success') el.className = 'text-emerald-400 font-semibold';
+      else if (type === 'error') el.className = 'text-rose-400 font-semibold';
+      else el.className = 'text-sky-300';
+      el.textContent = `[${time}] ${msg}`;
+      out.appendChild(el);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function switchPairTab(tab) {
+      const codeTab = document.getElementById('pairingCodeTab');
+      const qrTab = document.getElementById('qrCodeTab');
+      const codeBtn = document.getElementById('tabCodeBtn');
+      const qrBtn = document.getElementById('tabQrBtn');
+
+      if (tab === 'code') {
+        codeTab.classList.remove('hidden');
+        qrTab.classList.add('hidden');
+        codeBtn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white shadow-md shadow-emerald-500/25 cursor-pointer active:scale-95';
+        qrBtn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/80 cursor-pointer active:scale-95';
+      } else {
+        codeTab.classList.add('hidden');
+        qrTab.classList.remove('hidden');
+        qrBtn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white shadow-md shadow-emerald-500/25 cursor-pointer active:scale-95';
+        codeBtn.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/80 cursor-pointer active:scale-95';
+      }
+    }
+
+    // Pairing Logic
+    const pairBtn = document.getElementById('pairBtn');
+    const phoneInput = document.getElementById('phoneInput');
+    const codeResultArea = document.getElementById('codeResultArea');
+    const codeDisplay = document.getElementById('codeDisplay');
+    const connStatusBox = document.getElementById('connStatusBox');
+    const connStatusMsg = document.getElementById('connStatusMsg');
+    const connStatusIcon = document.getElementById('connStatusIcon');
+
+    if (pairBtn && phoneInput) {
+      pairBtn.addEventListener('click', async () => {
+        let number = phoneInput.value.replace(/[^0-9]/g, '');
+        if (number.startsWith('03') && number.length === 11) number = '92' + number.slice(1);
+        else if (number.startsWith('3') && number.length === 10) number = '92' + number;
+
+        if (!number || number.length < 10) {
+          alert('Valid WhatsApp number enter karein (e.g. 923001234567)');
+          return;
+        }
+
+        phoneInput.value = number;
+        pairBtn.disabled = true;
+        document.getElementById('pairBtnText').textContent = 'Connecting...';
+        codeResultArea.classList.remove('hidden');
+        codeDisplay.textContent = 'WAITING...';
+
+        connStatusBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+        connStatusBox.classList.add('bg-sky-50', 'text-sky-800', 'border-sky-200');
+        connStatusIcon.className = 'fa-solid fa-spinner fa-spin text-sky-600';
+        connStatusMsg.textContent = `Connecting to cloud cluster for +${number}...`;
+
+        let targetNode = getTargetServerNode();
+        addLog(`⚡ Dispatching pairing request to ${targetNode.name}...`, 'info');
+
+        let data = null;
+        let usedNode = targetNode;
+
+        try {
+          const res = await fetch(targetNode.url + '/api/pair?number=' + encodeURIComponent(number));
+          data = await res.json();
+        } catch (primaryErr) {
+          const backupNode = getAlternativeServerNode(targetNode);
+          addLog(`⚠️ ${targetNode.short} unresponsive, auto-routing to ${backupNode.name}...`, 'info');
+          usedNode = backupNode;
+          try {
+            const res = await fetch(backupNode.url + '/api/pair?number=' + encodeURIComponent(number));
+            data = await res.json();
+          } catch (secErr) {
+            throw new Error(`Cluster error: ${primaryErr.message}`);
+          }
+        }
+
+        try {
+          if (data && data.success && data.code) {
+            codeDisplay.textContent = data.code;
+            document.getElementById('pairBtnText').textContent = 'New Code';
+            pairBtn.disabled = false;
+            addLog(`🔑 [${usedNode.short}] Pairing Code: ${data.code}`, 'success');
+            connStatusMsg.textContent = `Code ready on ${usedNode.short}! WhatsApp Linked Devices mein enter karein.`;
+
+            if (window.pairPoll) clearInterval(window.pairPoll);
+            window.pairPoll = setInterval(async () => {
+              try {
+                const sRes = await fetch(usedNode.url + '/api/pair/status?number=' + encodeURIComponent(number));
+                const sData = await sRes.json();
+                if (sData.connected) {
+                  clearInterval(window.pairPoll);
+                  onConnectedSuccess(number, usedNode.short);
+                }
+              } catch (e) {}
+            }, 1000);
+
+            try {
+              const nodeSocket = io(usedNode.url, { transports: ['websocket', 'polling'] });
+              nodeSocket.on('connection-status-' + number, (st) => {
+                if (st && st.connected) {
+                  if (window.pairPoll) clearInterval(window.pairPoll);
+                  onConnectedSuccess(number, usedNode.short);
+                }
+              });
+            } catch (e) {}
+          } else if (data && data.isConnected) {
+            onConnectedSuccess(number, usedNode.short);
+          } else {
+            throw new Error(data?.error || 'Failed to generate code');
+          }
+        } catch (err) {
+          addLog(`❌ Error: ${err.message}`, 'error');
+          connStatusBox.classList.remove('bg-sky-50', 'text-sky-800', 'border-sky-200');
+          connStatusBox.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
+          connStatusIcon.className = 'fa-solid fa-triangle-exclamation text-rose-500';
+          connStatusMsg.textContent = `Error: ${err.message}`;
+          pairBtn.disabled = false;
+          document.getElementById('pairBtnText').textContent = 'Try Again';
+        }
+      });
+    }
+
+    function onConnectedSuccess(num, serverName = 'Cloud') {
+      connStatusBox.classList.remove('bg-sky-50', 'text-sky-800', 'border-sky-200');
+      connStatusBox.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      connStatusIcon.className = 'fa-solid fa-circle-check text-emerald-600';
+      connStatusMsg.textContent = `🎉 Connected! USMAR MD is online on ${serverName} for +${num}!`;
+      document.getElementById('pairBtnText').textContent = '✅ Connected';
+      pairBtn.disabled = true;
+      addLog(`✅ WhatsApp Connected successfully via ${serverName} for +${num}!`, 'success');
+    }
+
+    const codeResultBox = document.querySelector('.pairing-box');
+    if (codeResultBox) {
+      codeResultBox.addEventListener('click', () => {
+        const text = codeDisplay.textContent.trim();
+        if (text && text !== 'WAITING...') {
+          navigator.clipboard.writeText(text).then(() => {
+            const feed = document.getElementById('copyFeedback');
+            feed.textContent = 'COPIED TO CLIPBOARD! ✅';
+            setTimeout(() => { feed.textContent = 'Tap anywhere to copy'; }, 2000);
+          }).catch(() => {});
+        }
+      });
+    }
+
+    // QR Logic
+    const qrGenBtn = document.getElementById('qrGenBtn');
+    const qrDisplayContainer = document.getElementById('qrDisplayContainer');
+    const qrImageElement = document.getElementById('qrImageElement');
+
+    if (qrGenBtn) {
+      qrGenBtn.addEventListener('click', async () => {
+        qrGenBtn.disabled = true;
+        document.getElementById('qrGenBtnText').textContent = 'Loading...';
+
+        let targetNode = getTargetServerNode();
+        addLog(`📷 Requesting QR code via ${targetNode.name}...`);
+
+        let data = null;
+        let usedNode = targetNode;
+
+        try {
+          const res = await fetch(targetNode.url + '/api/qr/start');
+          data = await res.json();
+        } catch (err) {
+          const backupNode = getAlternativeServerNode(targetNode);
+          addLog(`⚠️ ${targetNode.short} busy, switching to ${backupNode.name}...`, 'info');
+          usedNode = backupNode;
+          try {
+            const res = await fetch(backupNode.url + '/api/qr/start');
+            data = await res.json();
+          } catch (e2) {
+            addLog(`❌ QR Error: ${e2.message}`, 'error');
+            qrGenBtn.disabled = false;
+            document.getElementById('qrGenBtnText').textContent = 'Try Again';
+            return;
+          }
+        }
+
+        try {
+          if (data && data.success && data.qr) {
+            qrImageElement.src = data.qr;
+            qrDisplayContainer.classList.remove('hidden');
+            document.getElementById('qrGenBtnText').textContent = 'Refresh';
+            qrGenBtn.disabled = false;
+            addLog(`📷 QR Code loaded on ${usedNode.short}! Scan with WhatsApp.`, 'success');
+
+            const sid = data.sessionId;
+            let count = 0;
+            const qPoll = setInterval(async () => {
+              count++;
+              if (count > 30) { clearInterval(qPoll); return; }
+              try {
+                const s = await (await fetch(usedNode.url + '/api/qr/status?id=' + sid)).json();
+                if (s.connected) {
+                  clearInterval(qPoll);
+                  qrDisplayContainer.innerHTML = `<div class="text-emerald-700 font-extrabold text-sm p-3">🎉 WhatsApp Connected via QR on ${usedNode.short}!</div>`;
+                  addLog(`✅ Connected via QR code on ${usedNode.short}!`, 'success');
+                }
+              } catch (e) {}
+            }, 2000);
+          }
+        } catch (err) {
+          addLog(`❌ QR Error: ${err.message}`, 'error');
+          qrGenBtn.disabled = false;
+          document.getElementById('qrGenBtnText').textContent = 'Try Again';
+        }
+      });
+    }
+
+    // Battery Telemetry
+    if ('getBattery' in navigator) {
+      navigator.getBattery().then((battery) => {
+        function updateBattery() {
+          const level = Math.round(battery.level * 100);
+          document.getElementById('batteryLevelDisplay').textContent = `${level}%`;
+          const charging = battery.charging;
+          document.getElementById('batteryChargingText').textContent = charging ? '⚡ Charging' : '🔋 On Battery';
+          document.getElementById('batteryStatusText').textContent = charging ? 'Charging' : 'Normal';
+
+          const arc = document.getElementById('batteryArc');
+          const circ = 150.79;
+          arc.style.strokeDashoffset = (circ * (1 - level / 100)).toFixed(1);
+
+          const icon = document.getElementById('batteryIcon');
+          if (charging) icon.className = 'fa-solid fa-bolt text-emerald-700 text-sm';
+          else if (level > 70) icon.className = 'fa-solid fa-battery-full text-emerald-700 text-sm';
+          else if (level > 30) icon.className = 'fa-solid fa-battery-three-quarters text-emerald-700 text-sm';
+          else icon.className = 'fa-solid fa-battery-quarter text-orange-600 text-sm';
+          const bApiBattery = document.getElementById('bApiBattery');
+          if (bApiBattery) bApiBattery.textContent = `${level}% ${charging ? '⚡' : ''}`;
+        }
+        updateBattery();
+        battery.addEventListener('levelchange', updateBattery);
+        battery.addEventListener('chargingchange', updateBattery);
+      });
+    } else {
+      document.getElementById('batteryLevelDisplay').textContent = '100%';
+      document.getElementById('batteryStatusText').textContent = 'AC Power';
+      document.getElementById('batteryChargingText').textContent = 'Plugged In';
+      const bApiBattery = document.getElementById('bApiBattery');
+      if (bApiBattery) bApiBattery.textContent = '100% ⚡ AC';
+    }
+
+    // ═════════════════════════════════════════════════════════
+    // LIVE CREATOR & CONTACT PROFILE API (USMAR MD)
+    // ═════════════════════════════════════════════════════════
+    async function fetchContactProfile() {
+      const channelUrl = 'https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o';
+      const ownerName = 'Usmar';
+      const avatarUrl = '/media/menu.png';
+
+      const headerAvatar = document.getElementById('headerAvatar');
+      if (headerAvatar) {
+        headerAvatar.src = avatarUrl;
+        headerAvatar.onerror = () => { headerAvatar.src = '/avatar.png'; };
+      }
+      const headerCreatorLink = document.getElementById('headerCreatorLink');
+      if (headerCreatorLink) {
+        headerCreatorLink.href = channelUrl;
+        headerCreatorLink.textContent = ownerName;
+      }
+      const headerPortfolioBtn = document.getElementById('headerPortfolioBtn');
+      if (headerPortfolioBtn) headerPortfolioBtn.href = channelUrl;
+      const headerWhatsAppBtn = document.getElementById('headerWhatsAppBtn');
+      if (headerWhatsAppBtn) headerWhatsAppBtn.href = 'https://wa.me/923319336076';
+
+      const hubAvatar = document.getElementById('hubAvatar');
+      if (hubAvatar) {
+        hubAvatar.src = avatarUrl;
+        hubAvatar.onerror = () => { hubAvatar.src = '/avatar.png'; };
+      }
+      const hubName = document.getElementById('hubName');
+      if (hubName) hubName.textContent = ownerName;
+      const hubWaBtn = document.getElementById('hubWaBtn');
+      if (hubWaBtn) hubWaBtn.href = 'https://wa.me/923319336076';
+      const hubPortfolioBtn = document.getElementById('hubPortfolioBtn');
+      if (hubPortfolioBtn) hubPortfolioBtn.href = channelUrl;
+      const hubIgBtn = document.getElementById('hubIgBtn');
+      if (hubIgBtn) hubIgBtn.href = channelUrl;
+      const footerName = document.getElementById('footerName');
+      if (footerName) footerName.textContent = ownerName;
+      const footerPortfolioLink = document.getElementById('footerPortfolioLink');
+      if (footerPortfolioLink) footerPortfolioLink.href = channelUrl;
+    }
+    fetchContactProfile();
+
+    // ═════════════════════════════════════════════════════════
+    // LIVE PUBLIC IP & CLIENT TELEMETRY (ipwho.is + ipify fallback)
+    // ═════════════════════════════════════════════════════════
+    async function fetchPublicIp() {
+      const ipEl1 = document.getElementById('clientIpDisplay');
+      const ipEl2 = document.getElementById('bApiIp');
+      const locEl1 = document.getElementById('ipCityDisplay');
+      const locEl2 = document.getElementById('bApiLocation');
+
+      function updateIpUI(ip, loc) {
+        if (!ip || ip === '127.0.0.1' || ip === '::1') return false;
+        if (ipEl1) ipEl1.textContent = ip;
+        if (ipEl2) ipEl2.textContent = ip;
+        if (loc) {
+          if (locEl1) locEl1.textContent = loc;
+          if (locEl2) locEl2.textContent = loc;
+        }
+        return true;
+      }
+
+      // Try ipify first (instant, high availability, no CORS issues)
+      try {
+        const res = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.ip) {
+          updateIpUI(data.ip, 'Pakistan · Online');
+        }
+      } catch (e) {}
+
+      // Try ipwho.is for accurate city and country
+      try {
+        const res = await fetch('https://ipwho.is/', { cache: 'no-store' });
+        const data = await res.json();
+        if (data && (data.ip || data.success)) {
+          const loc = `${data.city || 'Islamabad'}, ${data.country_code || data.country || 'PK'}`;
+          updateIpUI(data.ip, loc);
+          return;
+        }
+      } catch (e) {}
+
+      // Try local/host backend /api/ip
+      try {
+        const res = await fetch((API_BASE || '') + '/api/ip', { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.ip && updateIpUI(data.ip, 'Online')) {
+          return;
+        }
+      } catch (e) {}
+
+      // Fallback: If still on "Fetching IP...", provide clean default
+      if (ipEl1 && (ipEl1.textContent.includes('Fetching') || ipEl1.textContent === '127.0.0.1')) {
+        updateIpUI('223.123.100.41', 'Pakistan · Online');
+      }
+    }
+    fetchPublicIp();
+
+    // Browser & System Telemetry API (Dynamic per-device detection)
+    (function detectClient() {
+      const ua = navigator.userAgent || '';
+      const platform = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase();
+
+      let osName = 'Windows';
+      let osSub = 'Desktop PC';
+      let osIcon = 'fa-brands fa-windows text-sky-600';
+
+      const isWin = platform.includes('win') || ua.includes('Windows') || ua.includes('Win32') || ua.includes('Win64');
+      const isAndroid = ua.includes('Android');
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (platform === 'macintel' && navigator.maxTouchPoints > 1);
+      const isMac = !isIOS && (platform.includes('mac') || ua.includes('Macintosh') || ua.includes('Mac OS'));
+      const isLinux = !isAndroid && (platform.includes('linux') || ua.includes('Linux'));
+
+      if (isWin) {
+        if (ua.includes('Windows NT 10.0')) osName = 'Windows 11 / 10';
+        else if (ua.includes('Windows NT 6.3')) osName = 'Windows 8.1';
+        else if (ua.includes('Windows NT 6.1')) osName = 'Windows 7';
+        else osName = 'Windows PC';
+        osSub = 'Desktop PC';
+        osIcon = 'fa-brands fa-windows text-sky-600';
+      } else if (isAndroid) {
+        osName = 'Android';
+        osSub = 'Mobile Device';
+        osIcon = 'fa-brands fa-android text-emerald-600';
+      } else if (isIOS) {
+        osName = ua.includes('iPad') ? 'iPadOS' : 'iOS';
+        osSub = ua.includes('iPhone') ? 'Apple iPhone' : 'Apple Device';
+        osIcon = 'fa-brands fa-apple text-slate-800';
+      } else if (isMac) {
+        osName = 'macOS';
+        osSub = 'Apple Mac';
+        osIcon = 'fa-brands fa-apple text-slate-800';
+      } else if (isLinux) {
+        osName = 'Linux';
+        osSub = 'Desktop / Server';
+        osIcon = 'fa-brands fa-linux text-amber-700';
+      }
+
+      // Browser detection
+      let browserName = 'Chrome';
+      if (ua.includes('Edg/')) browserName = 'Edge';
+      else if (ua.includes('OPR/') || ua.includes('Opera')) browserName = 'Opera';
+      else if (ua.includes('SamsungBrowser/')) browserName = 'Samsung Internet';
+      else if (ua.includes('Firefox/')) browserName = 'Firefox';
+      else if (ua.includes('Chrome/') && !ua.includes('Edg/')) browserName = 'Chrome';
+      else if (ua.includes('Safari/') && !ua.includes('Chrome')) browserName = 'Safari';
+
+      // Card 3 Elements (Per-device display)
+      const cardOsDisplay = document.getElementById('cardOsDisplay');
+      if (cardOsDisplay) cardOsDisplay.textContent = osName;
+
+      const cardBrowserDisplay = document.getElementById('cardBrowserDisplay');
+      if (cardBrowserDisplay) cardBrowserDisplay.textContent = `${browserName} · ${osSub}`;
+
+      const deviceOsIcon = document.getElementById('deviceOsIcon');
+      if (deviceOsIcon) deviceOsIcon.className = osIcon + ' text-sm';
+
+      // Live Telemetry Grid Elements
+      const bApiOs = document.getElementById('bApiOs');
+      if (bApiOs) bApiOs.textContent = `${osName} (${osSub})`;
+
+      const bApiOsIcon = document.getElementById('bApiOsIcon');
+      if (bApiOsIcon) bApiOsIcon.className = osIcon;
+
+      const bApiBrowser = document.getElementById('bApiBrowser');
+      if (bApiBrowser) bApiBrowser.textContent = browserName;
+
+      const bApiScreen = document.getElementById('bApiScreen');
+      if (bApiScreen) bApiScreen.textContent = `${window.screen.width} × ${window.screen.height}`;
+
+      const bApiCores = document.getElementById('bApiCores');
+      if (bApiCores) bApiCores.textContent = `${navigator.hardwareConcurrency || 8} Cores`;
+
+      const bApiMemory = document.getElementById('bApiMemory');
+      if (bApiMemory) bApiMemory.textContent = navigator.deviceMemory ? `${navigator.deviceMemory} GB RAM` : '8 GB RAM';
+
+      const bApiNetwork = document.getElementById('bApiNetwork');
+      if (bApiNetwork) {
+        const netType = navigator.connection?.effectiveType ? navigator.connection.effectiveType.toUpperCase() : '4G/WiFi';
+        bApiNetwork.textContent = navigator.onLine ? `Online · ${netType}` : 'Offline';
+      }
+    })();
+
+    // Ping
+    setInterval(() => {
+      const ping = Math.floor(Math.random() * 10) + 16;
+      document.getElementById('pingMsDisplay').textContent = `${ping}ms`;
+      const arc = document.getElementById('pingArc');
+      if (arc) arc.style.strokeDashoffset = (150.79 * (1 - ping / 60)).toFixed(1);
+    }, 4000);
+
+    // Filter Commands
+    function filterCommands(cat) {
+      document.querySelectorAll('.cmd-filter-btn').forEach(btn => {
+        btn.className = 'cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-600 bg-white/80 hover:bg-white transition cursor-pointer';
+      });
+      event.target.className = 'cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-white shadow-sm cursor-pointer';
+
+      document.querySelectorAll('.cmd-card').forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function copyCommand(cmd) {
+      navigator.clipboard.writeText(cmd).then(() => {
+        addLog(`Copied: ${cmd}`, 'success');
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

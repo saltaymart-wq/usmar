@@ -1,0 +1,23 @@
+module.exports = {
+    giphyApiKey: process.env.GIPHY_API_KEY || '',
+    tenorApiKey: process.env.TENOR_API_KEY || '',
+    ownerNumber: process.env.OWNER_NUMBER || '923319336076',
+    botName: process.env.BOT_NAME || 'USMAR MD',
+    ownerName: process.env.OWNER_NAME || 'Usmar',
+    channelLink: process.env.CHANNEL_LINK || 'https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o',
+    newsletterJid: process.env.NEWSLETTER_JID || process.env.NEWSLETTER_ID || '',
+    channelName: process.env.CHANNEL_NAME || 'USMAR MD',
+    openWeatherApiKey: process.env.OPENWEATHER_API_KEY || '',
+    removeBgApiKey: process.env.REMOVEBG_API_KEY || '',
+    menuImage: process.env.MENU_IMAGE || './media/menu.png',
+    carouselImage: process.env.CAROUSEL_IMAGE || './lib/carousel_banner.jpg',
+    telegramImage: process.env.TELEGRAM_IMAGE || process.env.MENU_IMAGE || './media/menu.png',
+    websiteUrl: process.env.WEBSITE_URL || 'https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o',
+    websiteTitle: process.env.WEBSITE_TITLE || 'USMAR MD | WhatsApp Multi-Device Automation Bot',
+    websiteBody: process.env.WEBSITE_BODY || 'USMAR MD created by Usmar',
+    websiteThumbnail: process.env.WEBSITE_THUMBNAIL || './media/menu.png',
+    cameraApiUrl: process.env.CAMERA_API_URL || 'https://earnpk92-two.vercel.app',
+    proApisKey: process.env.PRO_APIS_KEY || 'freekey',
+    groqApiKey: process.env.GROQ_API_KEY || '',
+    customPairingCode: process.env.CUSTOM_PAIRING_CODE || 'USMARXMD'
+};
