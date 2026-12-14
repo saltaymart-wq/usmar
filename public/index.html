@@ -219,10 +219,170 @@
             </span>
           </div>
           <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500 truncate mt-0.5">
-            Created by <a id="hubIgBtn" href="https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o" target="_blank" rel="noopener noreferrer" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 transition text-center shadow-sm active:scale-95 group flex flex-col items-center justify-center cursor-pointer">
-            <i class="fa-solid fa-bullhorn text-teal-600 text-sm group-hover:scale-110 transition-transform"></i>
-            <span class="text-[9px] sm:text-[10px] font-extrabold text-teal-800 mt-0.5">Updates</span>
-          </a>
+            Created by <a id="headerCreatorLink" href="https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline font-bold">Usmar</a> · <span id="headerTagline">24/7 WhatsApp Multi-Device Bot</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a
+          id="headerPortfolioBtn"
+          href="https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-pill px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white/90 hover:bg-white transition cursor-pointer shadow-xs active:scale-95"
+        >
+          <i class="fa-solid fa-bullhorn text-xs text-teal-600"></i>
+          <span id="headerPortfolioText">Channel</span>
+        </a>
+        <a
+          id="headerWhatsAppBtn"
+          href="https://wa.me/923319336076"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-pill px-2.5 py-1.5 rounded-full flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer shadow-xs active:scale-95"
+          title="Direct WhatsApp Chat"
+        >
+          <i class="fa-brands fa-whatsapp text-xs text-emerald-600"></i>
+          <span class="hidden sm:inline">Chat</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- 2. HERO PAIRING & QR WORKSPACE                                    -->
+    <!-- ================================================================= -->
+    <section class="glass-slab p-5 sm:p-7 md:p-8 rounded-3xl relative overflow-hidden shadow-2xl shadow-emerald-500/10 border-2 border-white/90 ring-1 ring-emerald-500/20">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-gradient-to-b from-emerald-400/25 to-teal-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-2xl mx-auto">
+        <div class="text-center mb-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50/90 border border-emerald-200 text-emerald-800 text-xs font-black mb-2 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="clusterStatusBadge">USMAR MD · 24/7 Cloud Online</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+            Connect Your WhatsApp
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1.5 max-w-md mx-auto">
+            Apna WhatsApp number daalein aur 8-digit pairing code ya QR scan se foran bot link karein.
+          </p>
+        </div>
+
+        <div class="flex justify-center mb-5">
+          <div class="glass-pill p-1.5 rounded-2xl flex items-center gap-1.5 shadow-sm border border-slate-200/80 bg-white/70">
+            <button
+              id="tabCodeBtn"
+              onclick="switchPairTab('code')"
+              class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white shadow-md shadow-emerald-500/25 cursor-pointer active:scale-95"
+            >
+              <i class="fa-solid fa-key text-xs"></i>
+              <span>8-Digit Pair Code</span>
+            </button>
+            <button
+              id="tabQrBtn"
+              onclick="switchPairTab('qr')"
+              class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/80 cursor-pointer active:scale-95"
+            >
+              <i class="fa-solid fa-qrcode text-xs"></i>
+              <span>QR Code Scan</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="pairingCodeTab" class="space-y-4">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="relative w-full flex-1">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-emerald-600">
+                <i class="fa-solid fa-phone text-sm"></i>
+              </div>
+              <input
+                type="tel"
+                id="phoneInput"
+                placeholder="Enter WhatsApp number (e.g. 923319336076)"
+                value=""
+                class="w-full pl-11 pr-4 py-3.5 sm:py-4 rounded-2xl bg-white border-2 border-slate-200/90 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 focus:outline-none text-slate-900 font-extrabold placeholder-slate-400 text-sm sm:text-base shadow-sm transition"
+              />
+            </div>
+            <button
+              id="pairBtn"
+              type="button"
+              class="w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white font-black text-sm sm:text-base shadow-lg shadow-teal-500/30 active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer flex-shrink-0"
+            >
+              <i class="fa-solid fa-bolt text-sm"></i>
+              <span id="pairBtnText">Get Code</span>
+            </button>
+          </div>
+
+          <div id="codeResultArea" class="hidden pt-2">
+            <div class="pairing-box rounded-2xl p-5 sm:p-6 text-center cursor-pointer relative group border-2 border-dashed border-emerald-400/90 bg-gradient-to-br from-emerald-50/90 via-teal-50/70 to-white shadow-inner">
+              <span class="text-xs font-black text-emerald-800 uppercase tracking-widest block mb-1">
+                Your 8-Digit Pairing Code (Tap to Copy)
+              </span>
+              <div id="codeDisplay" class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 my-2 select-all tracking-[0.25em] font-mono leading-tight">
+                WAITING...
+              </div>
+              <div class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 border border-emerald-300 text-xs text-emerald-700 font-bold shadow-sm group-hover:bg-emerald-600 group-hover:text-white transition">
+                <i class="fa-regular fa-copy"></i>
+                <span id="copyFeedback">Tap anywhere to copy code</span>
+              </div>
+            </div>
+
+            <div class="mt-3.5 p-3.5 rounded-2xl bg-white/80 border border-slate-200/90 text-xs text-slate-600 space-y-1.5 shadow-sm">
+              <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+                <span>How to link in WhatsApp:</span>
+              </div>
+              <p class="leading-relaxed">
+                Open WhatsApp &gt; <strong>Linked Devices</strong> &gt; <strong>Link with phone number instead</strong> &gt; Enter the 8-digit code above.
+              </p>
+            </div>
+          </div>
+
+          <div id="connStatusBox" class="hidden p-3 rounded-2xl border text-xs sm:text-sm font-bold flex items-center gap-2.5 transition shadow-sm">
+            <i id="connStatusIcon" class="fa-solid fa-spinner fa-spin text-base"></i>
+            <span id="connStatusMsg">Waiting for code entry...</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 mt-2 border-t border-slate-200/70 text-center">
+            <div class="py-1.5 px-2 rounded-lg bg-white/70 border border-slate-200/70 shadow-2xs">
+              <span class="text-[8.5px] font-bold text-slate-400 uppercase tracking-wider block">Step 1</span>
+              <span class="text-[10.5px] sm:text-[11px] font-extrabold text-slate-800 block truncate">Enter Number</span>
+            </div>
+            <div class="py-1.5 px-2 rounded-lg bg-white/70 border border-slate-200/70 shadow-2xs">
+              <span class="text-[8.5px] font-bold text-slate-400 uppercase tracking-wider block">Step 2</span>
+              <span class="text-[10.5px] sm:text-[11px] font-extrabold text-slate-800 block truncate">Tap "Get Code"</span>
+            </div>
+            <div class="py-1.5 px-2 rounded-lg bg-white/70 border border-slate-200/70 shadow-2xs">
+              <span class="text-[8.5px] font-bold text-slate-400 uppercase tracking-wider block">Step 3</span>
+              <span class="text-[10.5px] sm:text-[11px] font-extrabold text-slate-800 block truncate">Open WhatsApp</span>
+            </div>
+            <div class="py-1.5 px-2 rounded-lg bg-white/70 border border-slate-200/70 shadow-2xs">
+              <span class="text-[8.5px] font-bold text-slate-400 uppercase tracking-wider block">Step 4</span>
+              <span class="text-[10.5px] sm:text-[11px] font-extrabold text-slate-800 block truncate">Link Device</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="qrCodeTab" class="hidden space-y-4">
+          <div class="flex flex-col items-center justify-center py-3">
+            <button
+              id="qrGenBtn"
+              type="button"
+              class="px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white font-black text-sm shadow-lg shadow-teal-500/25 active:scale-95 transition flex items-center gap-2 cursor-pointer mb-4"
+            >
+              <i class="fa-solid fa-qrcode text-sm"></i>
+              <span id="qrGenBtnText">Generate QR Code</span>
+            </button>
+
+            <div id="qrDisplayContainer" class="hidden p-4 rounded-3xl bg-white shadow-xl border-2 border-slate-200 flex flex-col items-center">
+              <img id="qrImageElement" src="" alt="WhatsApp QR Code" class="w-56 h-56 rounded-xl" />
+              <p class="text-xs text-slate-600 font-bold mt-3 flex items-center gap-1.5">
+                <i class="fa-solid fa-camera text-emerald-500"></i>
+                <span>WhatsApp &gt; Linked Devices se scan karein</span>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -698,39 +858,7 @@
       });
     }
 
-    // Battery Telemetry
-    if ('getBattery' in navigator) {
-      navigator.getBattery().then((battery) => {
-        function updateBattery() {
-          const level = Math.round(battery.level * 100);
-          document.getElementById('batteryLevelDisplay').textContent = `${level}%`;
-          const charging = battery.charging;
-          document.getElementById('batteryChargingText').textContent = charging ? '⚡ Charging' : '🔋 On Battery';
-          document.getElementById('batteryStatusText').textContent = charging ? 'Charging' : 'Normal';
-
-          const arc = document.getElementById('batteryArc');
-          const circ = 150.79;
-          arc.style.strokeDashoffset = (circ * (1 - level / 100)).toFixed(1);
-
-          const icon = document.getElementById('batteryIcon');
-          if (charging) icon.className = 'fa-solid fa-bolt text-emerald-700 text-sm';
-          else if (level > 70) icon.className = 'fa-solid fa-battery-full text-emerald-700 text-sm';
-          else if (level > 30) icon.className = 'fa-solid fa-battery-three-quarters text-emerald-700 text-sm';
-          else icon.className = 'fa-solid fa-battery-quarter text-orange-600 text-sm';
-          const bApiBattery = document.getElementById('bApiBattery');
-          if (bApiBattery) bApiBattery.textContent = `${level}% ${charging ? '⚡' : ''}`;
-        }
-        updateBattery();
-        battery.addEventListener('levelchange', updateBattery);
-        battery.addEventListener('chargingchange', updateBattery);
-      });
-    } else {
-      document.getElementById('batteryLevelDisplay').textContent = '100%';
-      document.getElementById('batteryStatusText').textContent = 'AC Power';
-      document.getElementById('batteryChargingText').textContent = 'Plugged In';
-      const bApiBattery = document.getElementById('bApiBattery');
-      if (bApiBattery) bApiBattery.textContent = '100% ⚡ AC';
-    }
+    // Battery Telemetry skipped on compact portal view
 
     // ═════════════════════════════════════════════════════════
     // LIVE CREATOR & CONTACT PROFILE API (USMAR MD)
