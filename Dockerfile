@@ -7,11 +7,12 @@ RUN apt-get update && \
 
 WORKDIR /app
 
-# Copy package descriptors first to take advantage of Docker layer caching
+# Copy package descriptors and postinstall patcher first for Docker layer caching
 COPY package*.json ./
+COPY utils/chatThemePatch.js ./utils/chatThemePatch.js
 
 # Install all npm dependencies
-RUN npm install --production=false
+RUN npm install --omit=dev
 
 # Copy application source code
 COPY . .
