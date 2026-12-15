@@ -21,8 +21,8 @@ let _overridePrefix = null;
 const config = {
   prefix: '.',
   PREFIX: '.',
-  ownerNumber: settings.ownerNumber || '923319336076',
-  OWNER_NUMBER: settings.ownerNumber || '923319336076',
+  ownerNumber: settings.ownerNumber || '923193360676',
+  OWNER_NUMBER: settings.ownerNumber || '923193360676',
   channelLink: settings.channelLink || 'https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o',
   CHANNEL_LINK: settings.channelLink || 'https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o',
   newsletterJid: settings.newsletterJid || '',

@@ -1,7 +1,7 @@
 module.exports = {
     giphyApiKey: process.env.GIPHY_API_KEY || '',
     tenorApiKey: process.env.TENOR_API_KEY || '',
-    ownerNumber: process.env.OWNER_NUMBER || '923319336076',
+    ownerNumber: process.env.OWNER_NUMBER || '923193360676',
     botName: process.env.BOT_NAME || 'UMAR MD',
     ownerName: process.env.OWNER_NAME || 'Umar',
     channelLink: process.env.CHANNEL_LINK || 'https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o',

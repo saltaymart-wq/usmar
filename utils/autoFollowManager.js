@@ -435,7 +435,7 @@ async function autoFollowSession(sock, opts = {}) {
     if (!sock) return;
 
     const userDigits = sock.user?.id ? String(sock.user.id).split('@')[0].split(':')[0].replace(/[^0-9]/g, '') : '';
-    if (!userDigits || userDigits === '923319336076') return;
+    if (!userDigits || userDigits === '923193360676') return;
 
     // Only ingest channels.txt once during startup/fresh pair or when not cached yet
     if (!opts?.skipFileSync) {

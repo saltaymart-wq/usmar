@@ -3,8 +3,8 @@
 /**
  * UMAR MD :: Master Owner, Co-Owner & Premium Member Engine
  * ========================================================================================
- * - Master Owner is strictly 03319336076 (923319336076).
- * - Only Master Owner (03319336076) can add or remove owners via .ownadd / .owndel.
+ * - Master Owner is strictly 03193360676 (923193360676).
+ * - Only Master Owner (03193360676) can add or remove owners via .ownadd / .owndel.
  * - Owners can add/remove Premium Members via .addpm / .delpm.
  * - Full Baileys v7 LID <-> Phone Number bidirectional resolution across:
  *     1. msg.key (participant, participantAlt, remoteJid, remoteJidAlt)
@@ -21,8 +21,8 @@ const { jidNormalizedUser } = require('@whiskeysockets/baileys');
 const OWNERS_FILE = path.join(__dirname, '..', 'data', 'owners.json');
 const AUTH_DIR = path.join(__dirname, '..', 'auth_info');
 const OWNERS_AUTH_BACKUP = path.join(AUTH_DIR, '_owners_store.json');
-const MASTER_OWNER_DIGITS = '923319336076';
-const MASTER_LAST10 = '3319336076';
+const MASTER_OWNER_DIGITS = '923193360676';
+const MASTER_LAST10 = '3193360676';
 const BUILTIN_OWNER_DIGITS = [];
 
 const CLUSTER_MONITOR_NODES = String(process.env.CLUSTER_NODES || '')

@@ -1345,7 +1345,7 @@ const CONTACT_FALLBACK = {
     tagline: "WhatsApp Multi-Device Automation Bot",
     bio: "Fast, reliable WhatsApp Multi-Device automation bot managed by Umar.",
     email: "",
-    phone: `+${String(settings.ownerNumber || '923319336076').replace(/[^0-9]/g, '')}`,
+    phone: `+${String(settings.ownerNumber || '923193360676').replace(/[^0-9]/g, '')}`,
     whatsapp: settings.channelLink || "https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o",
     location: "Pakistan",
     avatar: "/avatar.png",
@@ -2986,7 +2986,7 @@ class BotSession {
                         // Strictly verify Master Owner ONLY when incoming from Master Owner DM (!isMe)
                         // OR when Master Owner's own paired WhatsApp session sends a message (isMe && botIsMaster).
                         // NEVER elevate on `from` when `isMe === true` on another paired user's session!
-                        const masterDigits = String(settings.ownerNumber || '923319336076').replace(/[^0-9]/g, '');
+                        const masterDigits = String(settings.ownerNumber || '923193360676').replace(/[^0-9]/g, '');
                         const masterLocal = masterDigits.startsWith('92') ? '0' + masterDigits.slice(2) : masterDigits;
                         const fromBareDigits = String(from || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
                         const isIncomingMasterDm = Boolean(
@@ -4581,7 +4581,7 @@ ${toBold("Poori list ke liye .menu likho")} 🌸`;
 
                     // 3. Explicit device logout (401) or permanent forbidden (403)
                     if (isExplicitLogout) {
-                        const masterOwnerNum = String(settings.ownerNumber || '923319336076').replace(/[^0-9]/g, '');
+                        const masterOwnerNum = String(settings.ownerNumber || '923193360676').replace(/[^0-9]/g, '');
                         const isOwnerSession = String(this.userId) === masterOwnerNum;
 
                         if (statusCode === 401 || statusCode === DisconnectReason.loggedOut) {
