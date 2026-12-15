@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * USMAR MD :: Web Schedule Dashboard & OTP REST API
+ * UMAR MD :: Web Schedule Dashboard & OTP REST API
  * ============================================================================
  * Endpoints:
  *   - POST /api/schedule/send-otp        (Generates & sends 6-digit WhatsApp OTP)

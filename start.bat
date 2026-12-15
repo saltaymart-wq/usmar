@@ -1,8 +1,8 @@
 @echo off
-title USMAR MD - WhatsApp Bot
+title UMAR MD - WhatsApp Bot
 cd /d "%~dp0"
 echo =======================================================
-echo           USMAR MD - WHATSAPP BOT LAUNCHER
+echo           UMAR MD - WHATSAPP BOT LAUNCHER
 echo =======================================================
 echo.
 echo [1] Checking Node.js installation...

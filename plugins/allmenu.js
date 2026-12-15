@@ -129,7 +129,7 @@ const DESIGN = {
     ].join("\n"),
 
     ALL_TITLE: "> {TITLE}",                       // sari commands se pehle wali line
-    ALL_TITLE_TEXT: "ALL COMMANDS BY " + (config.OWNER_NAME || "Usmar"),
+    ALL_TITLE_TEXT: "ALL COMMANDS BY " + (config.OWNER_NAME || "Umar"),
 
     // har category ka dabba (naya design: ┏━═❲ TITLE / ┋╭┈⌖ cmd / ┋├┈⌖ cmd / ┋╰┈⌖ cmd / ┗───𒁍)
     CATEGORY_TOP:    "",                          // khali = is line ko skip karo
@@ -148,7 +148,7 @@ const DESIGN = {
 
     USE_STATIC_MENU: true,   // true = neeche MENU_BLOCKS wali list (khud edit karein); false = commands se auto banega
 
-    FOOTER: "©𝐏𝐨𝐰𝐞𝐫𝐝 𝐁𝐲 " + (config.OWNER_NAME || "Usmar"),   // null = config.BOT_FOOTER ya "© Powered by BOT"
+    FOOTER: "©𝐏𝐨𝐰𝐞𝐫𝐝 𝐁𝐲 " + (config.OWNER_NAME || "Umar"),   // null = config.BOT_FOOTER ya "© Powered by BOT"
     SORT_COMMANDS: true,     // true = A-Z, false = jaise plugins mein likhe hain
     SHOW_HIDDEN: false,      // true = dontAddCommandList wale commands bhi dikhao
     VIDEO_AS_GIF: false,      // true = video GIF ki tarah autoplay/loop; false = normal video
@@ -245,7 +245,7 @@ cmd({
         }
 
         const PREFIX = config.PREFIX || ".";
-        const BOT_NAME = String(config.BOT_NAME || "USMAR MD").replace(/(\s*[-_ ]\s*bot)+\s*$/i, "").trim() || "USMAR MD";
+        const BOT_NAME = String(config.BOT_NAME || "UMAR MD").replace(/(\s*[-_ ]\s*bot)+\s*$/i, "").trim() || "UMAR MD";
         const OWNER_NAME = config.OWNER_NAME || "Owner";
         const MODE = config.WORK_TYPE || "public";
         const FOOTER = DESIGN.FOOTER || config.BOT_FOOTER || `> ©𝐏𝐨𝐰𝐞𝐫𝐝 𝐁𝐲 ${BOT_NAME}`;
@@ -254,7 +254,7 @@ cmd({
 
         // 🆕 Tappable menus: ".menu" (category buttons) / ".menu 2" / ".menu list" / ".menu <category> [page]"
         // Fail ho to purana text menu chalega.
-        const CAT_ALIAS = { misc: "utility", anime: "utility", games: "utility", emotions: "utility", system: "utility", settings: "extra", love: "extra", owner: "owner", main: "main", usmar: "owner", saqib: "owner", aman: "owner", image: "tools" };
+        const CAT_ALIAS = { misc: "utility", anime: "utility", games: "utility", emotions: "utility", system: "utility", settings: "extra", love: "extra", owner: "owner", main: "main", umar: "owner", usmar: "owner", saqib: "owner", aman: "owner", image: "tools" };
         const wantedEarly = String(ctx.text || ctx.q || (ctx.args || []).join(" ") || "").trim().toLowerCase().replace(/^\S+/, w => (grouped[w] ? w : (CAT_ALIAS[w] || w))); // asli category ho to alias nahi lagta (ANIME -> anime hi khule)
         try {
             const cm = require("./carousel-menu");

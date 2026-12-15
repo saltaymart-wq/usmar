@@ -1,10 +1,10 @@
 'use strict';
 
 /**
- * 12+ AESTHETIC MENU DESIGNS & STYLES ENGINE (USMAR MD)
+ * 12+ AESTHETIC MENU DESIGNS & STYLES ENGINE (UMAR MD)
  * ============================================================================
  * Provides 12 unique, gorgeous menu themes with instant in-memory rendering:
- * 1. Style 1:  USMAR-MD Aesthetic (Default)
+ * 1. Style 1:  UMAR-MD Aesthetic (Default)
  * 2. Style 2:  Samurai Katana 父 (User Image Match: ┌───父「 ✨ CATEGORY 」 │ │ ▸ .cmd)
  * 3. Style 3:  Cyberpunk Neon Grid ◈
  * 4. Style 4:  Hacker Terminal CLI >
@@ -32,7 +32,7 @@ function toSansBold(str) {
 const STYLES = {
     1: {
         id: 1,
-        name: 'USMAR-MD Aesthetic (Default)',
+        name: 'UMAR-MD Aesthetic (Default)',
         tag: '⚡ Classic',
         makeHeader: (p, s) =>
 `╭━━━〔 ⚡ ${toSansBold(p.botName)} ⚡ 〕━━━┈⊷
@@ -62,7 +62,7 @@ const STYLES = {
         makeFooter: (p) =>
 `╭━━━〔 👑 ${toSansBold('POWERED BY')} 〕━━━┈⊷
 ┃ 🚀 ${toSansBold(p.ownerName)}
-┃ 📢 Official Channel: USMAR MD
+┃ 📢 Official Channel: UMAR MD
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┈⊷`
     },
 
@@ -348,7 +348,7 @@ const STYLES = {
         makeFooter: (p) =>
 `╭━━━〔 👑 ${toSansBold('POWERED BY')} 〕━━━┈⊷
 ┃ 🚀 ${toSansBold(p.ownerName)}
-┃ 📢 Official Channel: USMAR MD
+┃ 📢 Official Channel: UMAR MD
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┈⊷`
     },
 
@@ -373,7 +373,7 @@ Swipe through the cards to see all available commands.
         makeFooter: (p) =>
 `╭━━━〔 👑 ${toSansBold('POWERED BY')} 〕━━━┈⊷
 ┃ 🚀 ${toSansBold(p.ownerName)}
-┃ 📢 Official Channel: USMAR MD
+┃ 📢 Official Channel: UMAR MD
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┈⊷`
     },
 
@@ -394,7 +394,7 @@ Code: ${p.botName} WaBot
 │ 📅 ${s.dateStr} • ⏱️ 17:40:56
 ├─────────────
 │ 🟢 *Status:* Online (${s.runtimeStr})
-│ 📶 *Host:* USMAR-SRV-1
+│ 📶 *Host:* UMAR-SRV-1
 │ ⚡ *Prefix:* [ . ] • ${s.totalCommands}+ Cmds
 ╰─────────────\n\n`,
         makeBox: (title, cmds) => {

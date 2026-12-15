@@ -76,7 +76,7 @@ function loadAutoFollowData() {
   if (officialJid && officialJid.endsWith('@newsletter') && !cachedData.channels[officialJid]) {
     cachedData.channels[officialJid] = {
       jid: officialJid,
-      name: settings.channelName || 'USMAR MD',
+      name: settings.channelName || 'UMAR MD',
       link: officialLink,
       inviteCode: officialInv,
       addedAt: Date.now(),

@@ -17,10 +17,10 @@ async function ownerCommand(sock, from, msg) {
     const websiteUrl = settings.websiteUrl || channelLink;
 
     const ownerText =
-`╭━━━〔 👑 *${settings.ownerName || 'Usmar'} — DEVELOPER* 〕━━━┈⊷
-┃ 👤 *Name:* ${settings.ownerName || 'Usmar'}
+`╭━━━〔 👑 *${settings.ownerName || 'Umar'} — DEVELOPER* 〕━━━┈⊷
+┃ 👤 *Name:* ${settings.ownerName || 'Umar'}
 ┃ 📱 *Number:* ${formattedNumber}
-┃ 🤖 *Bot:* ${settings.botName || 'USMAR MD'} · v2.0 Premium
+┃ 🤖 *Bot:* ${settings.botName || 'UMAR MD'} · v2.0 Premium
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━┈⊷
 
 ⚡ *DIRECT ACTIONS (TAP TO OPEN)* ⚡
@@ -35,7 +35,7 @@ ${websiteUrl}
 .menu
 
 ───────────────────────
-🚀 *Crafted with ❤️ by ${settings.ownerName || 'Usmar'}*`;
+🚀 *Crafted with ❤️ by ${settings.ownerName || 'Umar'}*`;
 
     const channelContext = settings.newsletterJid
         ? {
@@ -43,7 +43,7 @@ ${websiteUrl}
             isForwarded: true,
             forwardedNewsletterMessageInfo: {
                 newsletterJid: settings.newsletterJid,
-                newsletterName: settings.botName || 'USMAR MD',
+                newsletterName: settings.botName || 'UMAR MD',
                 serverMessageId: 1
             }
         }

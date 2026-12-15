@@ -27,8 +27,8 @@ const config = {
   CHANNEL_LINK: settings.channelLink || 'https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o',
   newsletterJid: settings.newsletterJid || '',
   NEWSLETTER_JID: settings.newsletterJid || '',
-  channelName: settings.channelName || 'USMAR MD',
-  CHANNEL_NAME: settings.channelName || 'USMAR MD',
+  channelName: settings.channelName || 'UMAR MD',
+  CHANNEL_NAME: settings.channelName || 'UMAR MD',
   menuImage: settings.menuImage || './media/menu.png',
   MENU_IMAGE: settings.menuImage || './media/menu.png',
   carouselImage: settings.carouselImage || './lib/carousel_banner.jpg',
@@ -54,7 +54,7 @@ Object.defineProperty(config, 'botName', {
   get() {
     if (_overrideBotName) return _overrideBotName;
     const g = readGlobalBotData();
-    return g.botName || settings.botName || 'USMAR MD';
+    return g.botName || settings.botName || 'UMAR MD';
   },
   set(val) {
     _overrideBotName = val;
@@ -68,7 +68,7 @@ Object.defineProperty(config, 'BOT_NAME', {
   get() {
     if (_overrideBotName) return _overrideBotName;
     const g = readGlobalBotData();
-    return g.botName || settings.botName || 'USMAR MD';
+    return g.botName || settings.botName || 'UMAR MD';
   },
   set(val) {
     _overrideBotName = val;
@@ -82,7 +82,7 @@ Object.defineProperty(config, 'ownerName', {
   get() {
     if (_overrideOwnerName) return _overrideOwnerName;
     const g = readGlobalBotData();
-    return g.ownerName || settings.ownerName || 'Usmar';
+    return g.ownerName || settings.ownerName || 'Umar';
   },
   set(val) {
     _overrideOwnerName = val;
@@ -96,7 +96,7 @@ Object.defineProperty(config, 'OWNER_NAME', {
   get() {
     if (_overrideOwnerName) return _overrideOwnerName;
     const g = readGlobalBotData();
-    return g.ownerName || settings.ownerName || 'Usmar';
+    return g.ownerName || settings.ownerName || 'Umar';
   },
   set(val) {
     _overrideOwnerName = val;

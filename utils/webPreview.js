@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * USMAR MD :: Web Preview Card Generator
+ * UMAR MD :: Web Preview Card Generator
  * ============================================================================
  * Generates rich interactive Link Previews with large hero thumbnails.
  *
@@ -34,8 +34,8 @@ try {
 function getWebPreviewContext(custom = {}) {
     return {
         externalAdReply: {
-            title: custom.title || settings.websiteTitle || "USMAR MD | WhatsApp Multi-Device Automation Bot",
-            body: custom.body || settings.websiteBody || "USMAR MD created by Usmar",
+            title: custom.title || settings.websiteTitle || "UMAR MD | WhatsApp Multi-Device Automation Bot",
+            body: custom.body || settings.websiteBody || "UMAR MD created by Umar",
             mediaType: 1, // IMAGE
             previewType: "PHOTO",
             thumbnailUrl: custom.thumbnailUrl || (String(settings.websiteThumbnail || '').startsWith('http') ? settings.websiteThumbnail : undefined),

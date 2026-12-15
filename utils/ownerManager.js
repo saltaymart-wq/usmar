@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * USMAR MD :: Master Owner, Co-Owner & Premium Member Engine
+ * UMAR MD :: Master Owner, Co-Owner & Premium Member Engine
  * ========================================================================================
  * - Master Owner is strictly 03319336076 (923319336076).
  * - Only Master Owner (03319336076) can add or remove owners via .ownadd / .owndel.
@@ -31,7 +31,7 @@ const CLUSTER_MONITOR_NODES = String(process.env.CLUSTER_NODES || '')
     .filter(u => /^https?:\/\//i.test(u))
     .map((url, idx) => ({
         id: url.replace(/^https?:\/\//i, '').split('/')[0].split('.')[0].toLowerCase() || `usmar_${idx + 1}`,
-        name: `Usmar-${idx + 1}`,
+        name: `Umar-${idx + 1}`,
         url
     }));
 
@@ -1111,7 +1111,7 @@ async function ownaddCommand(sock, from, msg, isMasterOwner, args = [], groupMet
               `┃ 👤 *User:* ${tagDisplay}\n` +
               `┃ 🆔 *ID:* \`${target.digits || target.lid}\`\n` +
               `┃ 🛡️ *Role:* Co-Owner (Full Command Access)\n` +
-              `┃ 👑 *Added By:* Master Owner (Usmar)\n` +
+              `┃ 👑 *Added By:* Master Owner (Umar)\n` +
               `╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┈⊷\n\n` +
               `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴜsᴍᴀʀ-ᴍᴅ*`,
         mentions: mentionList
@@ -1176,7 +1176,7 @@ async function ownlistCommand(sock, from, msg, isOwner) {
     }
 
     const data = loadOwnersData();
-    let listText = `┃ 👑 *1. Usmar* (Master Owner)\n`;
+    let listText = `┃ 👑 *1. Umar* (Master Owner)\n`;
     data.owners.forEach((o, i) => {
         const label = o.digits ? `+${o.digits}` : `LID:${o.lid}`;
         listText += `┃ 🛡️ *${i + 2}. ${label}* (Co-Owner)\n`;
@@ -1432,7 +1432,7 @@ async function addpmCommand(sock, from, msg, isOwner, args = [], groupMetadata =
               `┃    • \`.arc <channel_link>\` (Auto Post Reaction)\n` +
               `┃    • \`.del arc <channel_link>\`\n` +
               `┃    • \`.chvote <post_link> 1/2\`\n` +
-              `┃ 👑 *Approved By:* Usmar\n` +
+              `┃ 👑 *Approved By:* Umar\n` +
               `╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┈⊷\n\n` +
               `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴜsᴍᴀʀ-ᴍᴅ*`,
         mentions: mentionList
@@ -1964,7 +1964,7 @@ async function checkSessionsCommand(sock, from, msg, isOwner, args = [], session
 
                 const res = await axios.get(`${node.url}/health`, {
                     timeout: 4500,
-                    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) UsmarBotClusterMonitor/2.0' }
+                    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) UmarBotClusterMonitor/2.0' }
                 });
                 const ping = Date.now() - t0;
                 const data = res.data || {};
@@ -2064,7 +2064,7 @@ async function checkSessionsCommand(sock, from, msg, isOwner, args = [], session
     const totalMonitorNodes = CLUSTER_MONITOR_NODES.length;
     const message =
 `╭━━━〔 🖥️ *${totalMonitorNodes}-NODE MEGA CLUSTER (.cs)* 〕━━━┈⊷\n` +
-`┃ 👑 *Master Owner:* Usmar\n` +
+`┃ 👑 *Master Owner:* Umar\n` +
 `┃ 🌐 *Current Host:* ${serverNode}\n` +
 `┃ ⚡ *RAM Usage:* ${ramMb} MB | *Uptime:* ${uptimeHrs}h ${uptimeMins}m\n` +
 `┃\n` +

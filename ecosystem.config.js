@@ -1,6 +1,6 @@
 module.exports = {
   apps : [{
-    name: "usmar-md",
+    name: "umar-md",
     script: "./index.js",
     node_args: "--experimental-require-module --expose-gc --max-old-space-size=340",
     watch: false,

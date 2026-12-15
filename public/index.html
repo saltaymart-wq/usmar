@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>USMAR MD · Official WhatsApp Bot Hub</title>
+  <title>UMAR MD · Official WhatsApp Bot Hub</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -203,7 +203,7 @@
               id="headerAvatar"
               src="/media/menu.png"
               onerror="this.src='/avatar.png'"
-              alt="Usmar"
+              alt="Umar"
               class="w-full h-full object-cover rounded-full border border-white"
             />
           </div>
@@ -213,13 +213,13 @@
 
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-none">USMAR MD</h1>
-            <span id="headerBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 shadow-xs">
-              Verified Bot
+            <h1 class="text-sm sm:text-lg font-black tracking-tight leading-none bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 bg-clip-text text-transparent">UMAR MD</h1>
+            <span id="headerBadge" class="px-2 py-0.5 rounded-full text-[9px] font-black bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-800 border border-emerald-300/80 shadow-xs">
+              ⚡ Verified Official
             </span>
           </div>
           <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500 truncate mt-0.5">
-            Created by <a id="headerCreatorLink" href="https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline font-bold">Usmar</a> · <span id="headerTagline">24/7 WhatsApp Multi-Device Bot</span>
+            Created by <a id="headerCreatorLink" href="https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline font-bold">Umar</a> · <span id="headerTagline">24/7 WhatsApp Multi-Device Bot</span>
           </p>
         </div>
       </div>
@@ -259,10 +259,10 @@
         <div class="text-center mb-5">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50/90 border border-emerald-200 text-emerald-800 text-xs font-black mb-2 shadow-sm">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span id="clusterStatusBadge">USMAR MD · 24/7 Cloud Online</span>
+            <span id="clusterStatusBadge">UMAR MD · 24/7 Cloud Online</span>
           </div>
           <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
-            Connect Your WhatsApp
+            Pair <span class="bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500 bg-clip-text text-transparent">UMAR MD</span> Bot
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1.5 max-w-md mx-auto">
             Apna WhatsApp number daalein aur 8-digit pairing code ya QR scan se foran bot link karein.
@@ -405,7 +405,7 @@
       </div>
 
       <div id="terminalOutput" class="terminal-console rounded-xl p-3 h-28 overflow-y-auto text-[11px] text-slate-200 space-y-1">
-        <div class="text-emerald-400">[System] ⚡ USMAR MD Dashboard Initialized.</div>
+        <div class="text-emerald-400">[System] ⚡ UMAR MD Dashboard Initialized.</div>
         <div class="text-sky-300">[Ready] Enter your phone number above to get pairing code.</div>
       </div>
     </section>
@@ -417,7 +417,7 @@
       <div class="glass-pill rounded-full px-4 py-2 flex flex-wrap items-center justify-center gap-3 shadow-sm text-center">
         <span class="font-bold text-slate-800 flex items-center gap-1.5">
           <i class="fa-solid fa-shield-halved text-emerald-600"></i>
-          <strong>USMAR MD</strong>
+          <strong>UMAR MD</strong>
         </span>
         <span class="text-slate-300 hidden sm:inline">|</span>
         <a id="footerPortfolioLink" href="https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-1">
@@ -426,7 +426,7 @@
         </a>
       </div>
       <p class="text-[10px] text-slate-400">
-        © 2026 USMAR MD · Managed by <span id="footerName" class="font-semibold text-slate-600">Usmar</span> · All Rights Reserved
+        © 2026 UMAR MD · Managed by <span id="footerName" class="font-semibold text-slate-600">Umar</span> · All Rights Reserved
       </p>
     </footer>
 
@@ -446,7 +446,7 @@
     const CLUSTER = {
       s1: {
         id: 's1',
-        name: 'Primary Server (USMAR MD)',
+        name: 'Primary Server (UMAR MD)',
         short: 'Main-1',
         url: LOCAL_ORIGIN,
         type: 'Primary',
@@ -463,7 +463,7 @@
       selectedServerMode = mode;
       updateServerButtonsUI();
       if (mode === 'auto') {
-        addLog('⚡ Primary USMAR MD server selected', 'info');
+        addLog('⚡ Primary UMAR MD server selected', 'info');
       } else if (CLUSTER[mode]) {
         addLog(`📍 Dedicated Routing: Locked to ${CLUSTER[mode].name}`, 'info');
       }
@@ -773,7 +773,7 @@
       connStatusBox.classList.remove('bg-sky-50', 'text-sky-800', 'border-sky-200');
       connStatusBox.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
       connStatusIcon.className = 'fa-solid fa-circle-check text-emerald-600';
-      connStatusMsg.textContent = `🎉 Connected! USMAR MD is online on ${serverName} for +${num}!`;
+      connStatusMsg.textContent = `🎉 Connected! UMAR MD is online on ${serverName} for +${num}!`;
       document.getElementById('pairBtnText').textContent = '✅ Connected';
       pairBtn.disabled = true;
       addLog(`✅ WhatsApp Connected successfully via ${serverName} for +${num}!`, 'success');
@@ -861,11 +861,11 @@
     // Battery Telemetry skipped on compact portal view
 
     // ═════════════════════════════════════════════════════════
-    // LIVE CREATOR & CONTACT PROFILE API (USMAR MD)
+    // LIVE CREATOR & CONTACT PROFILE API (UMAR MD)
     // ═════════════════════════════════════════════════════════
     async function fetchContactProfile() {
       const channelUrl = 'https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o';
-      const ownerName = 'Usmar';
+      const ownerName = 'Umar';
       const avatarUrl = '/media/menu.png';
 
       const headerAvatar = document.getElementById('headerAvatar');

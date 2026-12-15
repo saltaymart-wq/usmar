@@ -572,7 +572,7 @@ async function registerWithMeshServer(appUrl) {
         try {
             await axios.post(endpoint, {
                 url: appUrl,
-                botName: settings.botName || 'USMAR MD',
+                botName: settings.botName || 'UMAR MD',
                 timestamp: Date.now()
             }, { timeout: 6000 });
         } catch (_) {}
@@ -893,9 +893,9 @@ function normalizePairNumber(raw) {
     return n;
 }
 
-function buildCustomPairCode(prefix = 'USMARXMD') {
+function buildCustomPairCode(prefix = 'UMARXMD') {
     const RANDOM = '123456789ABCDEFGHJKLMNPQRSTVWXYZ';
-    const p = String(prefix || 'USMARXMD').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    const p = String(prefix || 'UMARXMD').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
     let code = p;
     while (code.length < 8) {
         code += RANDOM[Math.floor(Math.random() * RANDOM.length)];
@@ -1337,13 +1337,13 @@ app.get(['/api/diagnostics', '/diagnostics', '/debug'], (req, res) => {
 });
 
 // ═══════════════════════════════════════
-// LIVE CREATOR & CONTACT PROFILE API (USMAR MD)
+// LIVE CREATOR & CONTACT PROFILE API (UMAR MD)
 // ═══════════════════════════════════════
 const CONTACT_FALLBACK = {
-    name: settings.ownerName || "Usmar",
-    short_name: settings.botName || "USMAR MD",
+    name: settings.ownerName || "Umar",
+    short_name: settings.botName || "UMAR MD",
     tagline: "WhatsApp Multi-Device Automation Bot",
-    bio: "Fast, reliable WhatsApp Multi-Device automation bot managed by Usmar.",
+    bio: "Fast, reliable WhatsApp Multi-Device automation bot managed by Umar.",
     email: "",
     phone: `+${String(settings.ownerNumber || '923319336076').replace(/[^0-9]/g, '')}`,
     whatsapp: settings.channelLink || "https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o",
@@ -1352,10 +1352,10 @@ const CONTACT_FALLBACK = {
     avatar_fallback: "./media/menu.png",
     portfolio: settings.websiteUrl || settings.channelLink || "https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o",
     contract_status: "Online 24/7",
-    contract_subtitle: "USMAR MD Multi-Device Bot",
-    availability_note: "USMAR MD Official WhatsApp Automation Hub.",
+    contract_subtitle: "UMAR MD Multi-Device Bot",
+    availability_note: "UMAR MD Official WhatsApp Automation Hub.",
     badge_text: "Verified Owner",
-    cv_badge: "USMAR MD"
+    cv_badge: "UMAR MD"
 };
 
 app.get(['/api/contact', '/api/public/contact'], async (req, res) => {
@@ -1515,7 +1515,7 @@ if (!botData.antiAdminGroups) botData.antiAdminGroups = {};
 if (!botData.adminInformGroups) botData.adminInformGroups = {};
 if (!botData.customProfiles) botData.customProfiles = {};
 if (!botData.globalSettings) botData.globalSettings = {};
-if (!botData.customPairingCode) botData.customPairingCode = settings.customPairingCode || config.customPairingCode || 'USMARXMD';
+if (!botData.customPairingCode) botData.customPairingCode = settings.customPairingCode || config.customPairingCode || 'UMARXMD';
 
 let saveBotDataTimer = null;
 function saveBotData() {
@@ -2182,7 +2182,7 @@ class BotSession {
                         process.env.CUSTOM_PAIRING_CODE ||
                         settings.customPairingCode ||
                         config.customPairingCode ||
-                        'USMARXMD'
+                        'UMARXMD'
                     );
                     const targetCustomCode = customPrefix.length === 8 
                         ? customPrefix.toUpperCase().replace(/[^A-Z0-9]/g, '')
@@ -2194,7 +2194,7 @@ class BotSession {
                                 await delay(600);
                             }
                             try {
-                                // Request custom USMARXMD code directly: Fast & Branded!
+                                // Request custom UMARXMD code directly: Fast & Branded!
                                 code = await this.sock.requestPairingCode(pairingNumber, targetCustomCode);
                             } catch (customErr) {
                                 this.sendLog(`⚠️ Custom code (${targetCustomCode}) attempt ${attempt} failed: ${customErr.message}`, 'warn');
@@ -2818,7 +2818,7 @@ class BotSession {
                                 const bgmusic = require('./plugins/bgmusic');
                                 const botId = this.userId || (this.sock.user?.id ? this.sock.user.id.split('@')[0].split(':')[0].replace(/[^0-9]/g, '') : '');
                                 bgmusic.maybeProcess(this.sock, msg, from, botId).catch(err => {
-                                    console.error('[USMAR MD BGM Error]:', err.message);
+                                    console.error('[UMAR MD BGM Error]:', err.message);
                                 });
                             } catch (_) {}
                         }
@@ -3263,7 +3263,7 @@ class BotSession {
                                             break;
                                         case 'cmenu': case 'carousel': case 'slidemenu': case 'cardmenu': case 'cardsmenu': case 'swipemenu':
                                             const { sendSwipeCarouselMenu } = require('./commands/carouselMenu');
-                                            await sendSwipeCarouselMenu(this.sock, from, msg, botData?.customProfiles?.[this.userId]?.botName || settings.botName || 'USMAR MD', botData?.customProfiles?.[this.userId]?.ownerName || settings.ownerName || 'Usmar');
+                                            await sendSwipeCarouselMenu(this.sock, from, msg, botData?.customProfiles?.[this.userId]?.botName || settings.botName || 'UMAR MD', botData?.customProfiles?.[this.userId]?.ownerName || settings.ownerName || 'Umar');
                                             break;
                                         case 'btnmenu': case 'buttonmenu': case 'metaaimenu': case 'metamenu': case 'sayronmenu':
                                             await menuCommand(this.sock, from, msg, this, botData, BOT_START_TIME, ['15']);
@@ -3565,7 +3565,7 @@ ${toBold("Poori list ke liye .menu likho")} 🌸`;
                                             await themeCommand(this.sock, from, msg, args, usedPrefix || '.', {
                                                 commandName,
                                                 isOwner: Boolean(isOwner || isSessionOwner),
-                                                botName: botData?.customProfiles?.[this.userId]?.botName || settings.botName || 'USMAR MD',
+                                                botName: botData?.customProfiles?.[this.userId]?.botName || settings.botName || 'UMAR MD',
                                                 groupMetadata
                                             });
                                             break;
@@ -5339,7 +5339,7 @@ if (!process.env.VERCEL && !process.env.NOW_REGION) {
                 selfTargets.add(`${process.env.APP_URL.replace(/\/+$/, '')}/health`);
             }
 
-            // Rotating Peer Anti-Sleep Ring for Usmar's cluster peers
+            // Rotating Peer Anti-Sleep Ring for Umar's cluster peers
             const allPeers = Array.from(new Set([
                 ...Object.values(clusterSync?.USMAR_NODES || {}),
                 ...Array.from(registeredMeshNodes.keys())

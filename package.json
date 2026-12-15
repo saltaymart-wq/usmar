@@ -1,7 +1,7 @@
 {
-  "name": "usmar-md",
+  "name": "umar-md",
   "version": "1.0.0",
-  "description": "USMAR MD WhatsApp Multi-Device Automation Bot",
+  "description": "UMAR MD WhatsApp Multi-Device Automation Bot",
   "main": "index.js",
   "engines": {
     "node": ">=20.0.0"

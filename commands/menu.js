@@ -289,16 +289,16 @@ function getMenuChannelContext(botName = null) {
         isForwarded: true,
         forwardedNewsletterMessageInfo: {
             newsletterJid: settings.newsletterJid,
-            newsletterName: botName || settings.botName || 'USMAR MD',
+            newsletterName: botName || settings.botName || 'UMAR MD',
             serverMessageId: 1
         }
     };
 }
 
-// Dedicated Separate Official Card (USMAR MD)
+// Dedicated Separate Official Card (UMAR MD)
 const GOOGLE_LINKS_CARD = 
-`╭━━━〔 📢 *USMAR MD OFFICIAL* 〕━━━┈⊷
-┃ 🚀 *${settings.ownerName || 'Usmar'}:*
+`╭━━━〔 📢 *UMAR MD OFFICIAL* 〕━━━┈⊷
+┃ 🚀 *${settings.ownerName || 'Umar'}:*
 ┃ ${settings.channelLink || 'https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o'}
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┈⊷`;
 
@@ -836,8 +836,8 @@ async function menuCommand(sock, from, msg, session, botData, BOT_START_TIME, ar
 async function richBannerMenuCommand(sock, from, msg, sessionManager, botData, botStartTime, args = []) {
     await sock.sendMessage(from, { react: { text: '🎞️', key: msg.key } }).catch(() => {});
     const profile = getCustomProfile(botData, sessionManager?.userId);
-    const effectiveBotName = profile.botName || settings.botName || 'USMAR MD';
-    const effectiveOwnerName = profile.ownerName || settings.ownerName || 'Usmar';
+    const effectiveBotName = profile.botName || settings.botName || 'UMAR MD';
+    const effectiveOwnerName = profile.ownerName || settings.ownerName || 'Umar';
     const channelUrl = settings.channelLink || 'https://whatsapp.com/channel/0029VbDC7GiKAwEoo54EPe2o';
     const gifUrl = (settings.menuGif || process.env.MENU_GIF_URL || '').trim();
     const menuImgBuf = (profile.menuImage && fs.existsSync(profile.menuImage))
